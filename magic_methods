@@ -1,0 +1,27 @@
+#Задание:
+
+#При обращении к индексу, который выходит за границы списка, класс не должен выдавать IndexError. 
+#Вместо этого он должен зацикливаться (идти по кругу).
+
+#Класс должен поддерживать итерацию, получение длины (len()) и строковое представление (str()).
+
+class CycleList:
+    def __init__(self, list):
+        self.list = list
+        
+    def __getitem__(self, index):
+        return self.list[index % len(self.list)]
+    
+    def __iter__(self):
+        return iter(self.list)
+    
+    def __len__(self):
+        return len(self.list)
+    
+    def __str__(self):
+        return str(self.list)
+
+cl = CycleList([1, 2, 3])
+print(cl[0]) # 1
+print(cl[3]) # 1 (пошло по кругу)
+print(cl[5]) # 3
